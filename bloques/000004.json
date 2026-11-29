@@ -1,0 +1,12 @@
+{
+  "formato": "takepower-ledger/1",
+  "bloque": 4,
+  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
+  "anterior": "580d7369d9d050c89bedbe7f78c1384c5aacc85c957c16f761133005bacdfd30",
+  "cerrado_en": "2026-11-28T23:07:18.943Z",
+  "motivo": "latido",
+  "rango": null,
+  "saldo_sat": 85206,
+  "credito_comisiones_sat": 0,
+  "movimientos": []
+}

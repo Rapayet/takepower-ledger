@@ -89,6 +89,8 @@ A `sin_clasificar` movement with `sats` equal to 0 means that the node's record 
 | `retiro` | an outgoing payment the operator explained afterwards as a withdrawal |
 | `sin_clasificar` | an outgoing payment nobody has explained |
 
+**An incoming payment that paid for liquidity.** When a received payment forces the node to buy channel liquidity, the node charges that purchase by deducting it from what was received: it reports the incoming payment already **net** (with the fee in its `fees`) and, at the same time, records the purchase as an outgoing `auto_liquidity` event for **exactly** that fee. So that the fee is not counted twice, the ledger publishes that incoming payment at its **gross** amount (what was received plus the fee) and the purchase separately as `liquidez` (negative). That way the sum of `sats` matches the node's balance. Both lines show the same figure in `comision_msat`, as information; in `sats` it is subtracted only once, on the `liquidez` line. The generator only pairs an incoming payment with an `auto_liquidity` event when the amount matches exactly and they are 10 minutes or less apart (each event with a single incoming payment, the nearest one); without a pair, the incoming payment is published net. Real example: block 2, movements 1 and 2 (+150000 and -23527, fee 23527000 msat on both).
+
 Classification is made by the operator's tools; third parties cannot check it. What the ledger does guarantee is that **every outgoing payment is listed**, with time, amount, fee and hash, and that an unexplained one is shown as `sin_clasificar` instead of being left out.
 
 ## 4. When a block is closed

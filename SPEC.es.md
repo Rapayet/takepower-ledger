@@ -89,6 +89,8 @@ Un movimiento `sin_clasificar` con `sats` igual a 0 significa que el registro de
 | `retiro` | un pago saliente que el operador explico despues como un retiro |
 | `sin_clasificar` | un pago saliente que nadie ha explicado |
 
+**Entrada que pago liquidez.** Cuando un pago recibido obliga al nodo a comprar liquidez de canal, el nodo cobra esa compra descontandola de lo recibido: informa la entrada ya **neta** (con la comision en sus `fees`) y, a la vez, registra la compra como un evento `auto_liquidity` saliente por **exactamente** esa comision. Para no contar la comision dos veces, el libro publica esa entrada por su monto **bruto** (lo recibido mas la comision) y la compra aparte como `liquidez` (negativa). Asi la suma de `sats` cuadra con el saldo del nodo. Las dos lineas muestran la misma cifra en `comision_msat`, como dato; en `sats` solo resta una vez, en la linea `liquidez`. El generador solo empareja una entrada con un evento `auto_liquidity` cuando el monto coincide exacto y entre los dos hay 10 minutos o menos (cada evento con una sola entrada, la mas cercana); sin pareja, la entrada se publica neta. Ejemplo real: bloque 2, movimientos 1 y 2 (+150000 y -23527, comision 23527000 msat en ambos).
+
 La clasificacion la hacen las herramientas del operador; terceros no pueden comprobarla. Lo que el libro si garantiza es que **toda salida queda listada**, con hora, monto, comision y hash, y que una salida sin explicar aparece como `sin_clasificar` en vez de quedar fuera.
 
 ## 4. Cuando se cierra un bloque

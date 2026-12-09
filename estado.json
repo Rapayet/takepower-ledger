@@ -1,7 +1,7 @@
 {
  "formato": "takepower-ledger/1",
  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
- "actualizado_en": "2026-12-09T05:07:02.295Z",
+ "actualizado_en": "2026-12-09T20:07:27.288Z",
  "reglas": {
   "movimientos_por_bloque": 5,
   "horas_maximas": 24,
@@ -16,8 +16,10 @@
   "motivo": "latido"
  },
  "movimientos_sellados": 4,
- "saldo_sat": 85206,
+ "saldo_sat": 48562,
  "credito_comisiones_sat": 0,
  "abierto": [],
- "alertas": []
+ "alertas": [
+  "diferencia contable de -36644 sats entre el saldo del nodo (48562) y el saldo inicial mas los movimientos (85206); puede ser transitoria (pagos en curso)"
+ ]
 }

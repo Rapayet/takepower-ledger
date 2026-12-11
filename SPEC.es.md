@@ -93,6 +93,8 @@ Un movimiento `sin_clasificar` con `sats` igual a 0 significa que el registro de
 
 La clasificacion la hacen las herramientas del operador; terceros no pueden comprobarla. Lo que el libro si garantiza es que **toda salida queda listada**, con hora, monto, comision y hash, y que una salida sin explicar aparece como `sin_clasificar` en vez de quedar fuera.
 
+**Salida declarada por el operador.** Si el nodo hizo un pago on-chain pero no guardo su registro (paso una vez: el 9 de diciembre de 2026 phoenixd mando un pago a Njalla, la transaccion se confirmo en la cadena y el nodo nunca la listo), el operador la declara y el generador la publica como una salida mas: `sats` es el total que salio del nodo (monto mas comision de mineria, como en toda salida on-chain), `comision_msat` es esa comision, `hash_pago` es `null` y `tx` es el txid. Como no viene del registro del nodo sino de la palabra del operador, su txid aparece ademas en `declarados` de `estado.json` (seccion 6). Cualquiera puede comprobarla en la cadena: la transaccion existe, cuanto pago a quien y que comision. Si el nodo llegara a listar esa transaccion, gana el nodo y la declaracion se ignora. Una declaracion con el monto equivocado no se esconde: la comprobacion de cuentas la delata. El formato de bloque no cambia. Ejemplo real: bloque 6, movimiento 5 (-36644, comision 424000 msat, tx `1582e0e2...`); el bloque se sello tarde (aviso W02) porque el generador no supo de la salida hasta que se declaro.
+
 ## 4. Cuando se cierra un bloque
 
 Los movimientos se sellan estrictamente en orden (`n`). Un bloque nuevo lo escribe la primera de estas reglas que se cumpla:
@@ -132,12 +134,13 @@ Una entrada por bloque, en orden: el SHA-256 del archivo, `cerrado_en`, `motivo`
  "movimientos_sellados": 10,
  "saldo_sat": 12345,
  "credito_comisiones_sat": 0,
+ "declarados": [ "txid..." ],
  "abierto": [ { "hora": "...", "tipo": "...", "sats": 0, "comision_msat": 0, "hash_pago": "..." } ],
  "alertas": [ "..." ]
 }
 ```
 
-`actualizado_en` es cuando corrio el generador por ultima vez (corre cada hora aunque no haya cambios): asi un lector sabe que el libro esta **vivo**. `abierto` lista los movimientos que existen pero todavia no estan sellados en un bloque (aun no tienen `n`); ninguno puede estar tambien sellado. `alertas` trae los avisos del propio generador (por ejemplo, una diferencia entre el saldo del nodo y la suma de los movimientos).
+`actualizado_en` es cuando corrio el generador por ultima vez (corre cada hora aunque no haya cambios): asi un lector sabe que el libro esta **vivo**. `abierto` lista los movimientos que existen pero todavia no estan sellados en un bloque (aun no tienen `n`); ninguno puede estar tambien sellado. `alertas` trae los avisos del propio generador (por ejemplo, una diferencia entre el saldo del nodo y la suma de los movimientos). `declarados` (desde el generador r5, diciembre de 2026) lista los txid de las salidas que vienen de una declaracion del operador y no del registro del nodo (seccion 3); un `estado.json` anterior no lo trae.
 
 ## 7. Que comprueba un verificador
 
@@ -158,7 +161,7 @@ El hash del ultimo bloque es un compromiso con toda la historia. El espejo publi
 - **Delata la reescritura; no es a prueba del operador.** El operador maneja el nodo y el generador. Un movimiento que el operador nunca publico no se ve en los archivos. Lo que el diseno da: cualquiera que haya enviado o recibido un pago puede comprobar que su hash esta en el libro; cada bloque, una vez publicado, queda congelado y sellado en el tiempo; y un libro que deja de actualizarse se nota (W03).
 - **El saldo es palabra del operador** cuando viene de un canal privado: nadie mas puede verlo. La comprobacion de cuentas (W01) muestra si los movimientos y el saldo son coherentes entre si, nada mas.
 - **No se puede probar que los reclamos vengan de personas reales y distintas.** Un `reclamo` es un pago que envio el grifo; el libro no puede mostrar que la persona detras sea unica ni real.
-- **La clasificacion (`gasto`, `retiro`) es una anotacion del propio operador.** Solo `sin_clasificar` es automatica.
+- **La clasificacion (`gasto`, `retiro`) es una anotacion del propio operador.** Solo `sin_clasificar` es automatica. Una salida declarada (seccion 3) es palabra del operador sobre el monto, aunque su transaccion se pueda ver en la cadena.
 - **La vigilancia vale lo que vale su horario.** El espejo corre con el programador de GitHub, que trabaja en la medida de lo posible (una corrida puede llegar tarde o saltarse, y con que frecuencia depende de la carga de GitHub: el historial publico de commits muestra cuando se hizo cada copia de verdad), y GitHub desactiva los flujos programados de un repositorio publico tras 60 dias sin actividad (los commits que hacen las corridas lo mantienen activo mientras el libro este vivo). Un espejo que deja de correr no avisa por si mismo; guarda tu propia copia y compara.
 - Una copia que no se compara con el espejo ni con una prueba de OpenTimestamps puede ser reemplazada entera (todos los archivos reescritos de forma coherente). Guarda el hash del ultimo bloque que viste.
 

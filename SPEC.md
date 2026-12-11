@@ -93,6 +93,8 @@ A `sin_clasificar` movement with `sats` equal to 0 means that the node's record 
 
 Classification is made by the operator's tools; third parties cannot check it. What the ledger does guarantee is that **every outgoing payment is listed**, with time, amount, fee and hash, and that an unexplained one is shown as `sin_clasificar` instead of being left out.
 
+**Outgoing payment declared by the operator.** If the node made an on-chain payment but did not store its record (it happened once: on 9 December 2026 phoenixd sent a payment to Njalla, the transaction confirmed on chain and the node never listed it), the operator declares it and the generator publishes it as one more outgoing payment: `sats` is the total that left the node (amount plus mining fee, as for every on-chain payment), `comision_msat` is that fee, `hash_pago` is `null` and `tx` is the txid. Since it comes from the operator's word and not from the node's record, its txid also appears in `declarados` in `estado.json` (section 6). Anyone can check it on chain: the transaction exists, how much it paid to whom and the fee. If the node ever lists that transaction, the node wins and the declaration is ignored. A declaration with the wrong amount does not stay hidden: the accounting check gives it away. The block format does not change. Real example: block 6, movement 5 (-36644, fee 424000 msat, tx `1582e0e2...`); the block was sealed late (warning W02) because the generator did not know about the payment until it was declared.
+
 ## 4. When a block is closed
 
 Movements are sealed strictly in order (`n`). A new block is written by the first of these rules that applies:
@@ -132,12 +134,13 @@ One entry per block, in order: SHA-256 of the file, `cerrado_en`, `motivo` and n
  "movimientos_sellados": 10,
  "saldo_sat": 12345,
  "credito_comisiones_sat": 0,
+ "declarados": [ "txid..." ],
  "abierto": [ { "hora": "...", "tipo": "...", "sats": 0, "comision_msat": 0, "hash_pago": "..." } ],
  "alertas": [ "..." ]
 }
 ```
 
-`actualizado_en` is when the generator last ran (it runs every hour even when nothing changed): it is how a reader tells that the ledger is **alive**. `abierto` lists the movements that exist but are not yet sealed in a block (they have no `n` yet); none of them may also be sealed. `alertas` carries the generator's own warnings (for example, a difference between the node's balance and the sum of the movements).
+`actualizado_en` is when the generator last ran (it runs every hour even when nothing changed): it is how a reader tells that the ledger is **alive**. `abierto` lists the movements that exist but are not yet sealed in a block (they have no `n` yet); none of them may also be sealed. `alertas` carries the generator's own warnings (for example, a difference between the node's balance and the sum of the movements). `declarados` (since generator r5, December 2026) lists the txids of the outgoing payments that come from an operator declaration and not from the node's record (section 3); an older `estado.json` does not carry it.
 
 ## 7. What a verifier checks
 
@@ -158,7 +161,7 @@ The hash of the last block is a commitment to the whole history. The public mirr
 - **Rewrite-evident, not operator-proof.** The operator runs the node and the generator. A movement the operator never published is not visible in the files. What the design gives you: anybody who sent or received a payment can check that its hash is in the ledger; every block, once published, is frozen and timestamped; and a ledger that stops being updated is visible (W03).
 - **The balance is the operator's word** when it comes from a private channel: nobody else can see it. The sum check (W01) shows if the movements and the balance are consistent with each other, nothing more.
 - **Claims cannot be proven to come from distinct real people.** A `reclamo` is a payment the faucet sent; the ledger cannot show that the person behind it is unique or real.
-- **Classification (`gasto`, `retiro`) is the operator's own annotation.** Only `sin_clasificar` is automatic.
+- **Classification (`gasto`, `retiro`) is the operator's own annotation.** Only `sin_clasificar` is automatic. A declared outgoing payment (section 3) is the operator's word about the amount, even though its transaction can be seen on chain.
 - **The watching is only as good as its schedule.** The mirror runs on GitHub's scheduler, which is best effort (a run can be late or skipped, and how often depends on GitHub's load: the public commit history shows when each copy was actually made), and GitHub disables the scheduled workflows of a public repository after 60 days without activity (the commits the runs make keep it active while the ledger is alive). A mirror that stops running raises no alert by itself; keep your own copy and compare.
 - A copy that is not compared against the mirror or an OpenTimestamps proof can be replaced as a whole (every file rewritten consistently). Keep the hash of the last block you saw.
 

@@ -1,0 +1,14 @@
+{
+  "formato": "takepower-ledger/1",
+  "bloque": 6,
+  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
+  "anterior": "d479e4f7e29fb5ae0450123f0d12923ec50664bc11f8fbac814b949bac7b4005",
+  "cerrado_en": "2026-12-11T22:12:06.457Z",
+  "motivo": "24_horas",
+  "rango": [5,5],
+  "saldo_sat": 48562,
+  "credito_comisiones_sat": 0,
+  "movimientos": [
+    {"n":5,"hora":"2026-12-09T14:37:23.687Z","tipo":"gasto","sats":-36644,"comision_msat":424000,"hash_pago":null,"tx":"1582e0e2c7589bd3f16e005162a0e9ade360f5c23b8972c260cb55b016593609"}
+  ]
+}

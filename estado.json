@@ -1,19 +1,19 @@
 {
  "formato": "takepower-ledger/1",
  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
- "actualizado_en": "2026-12-18T22:07:09.911Z",
+ "actualizado_en": "2026-12-19T02:07:09.883Z",
  "reglas": {
   "movimientos_por_bloque": 5,
   "horas_maximas": 24,
   "latido_dias": 7,
   "gracia_minutos": 15
  },
- "bloques": 6,
+ "bloques": 7,
  "ultimo_bloque": {
-  "bloque": 6,
-  "sha256": "4ecbe546e4da9996d85debdec34b58f519a0e513cd04480eb6e976580ddc4a46",
-  "cerrado_en": "2026-12-11T22:12:06.457Z",
-  "motivo": "24_horas"
+  "bloque": 7,
+  "sha256": "56b81bcacc0548fb5c489ddf6e1b373fce3c76307556da5b266f18978df53cb4",
+  "cerrado_en": "2026-12-18T23:07:04.090Z",
+  "motivo": "latido"
  },
  "movimientos_sellados": 5,
  "saldo_sat": 48562,

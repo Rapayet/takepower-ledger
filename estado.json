@@ -1,7 +1,7 @@
 {
  "formato": "takepower-ledger/1",
  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
- "actualizado_en": "2026-12-24T11:07:09.885Z",
+ "actualizado_en": "2026-12-24T18:07:09.928Z",
  "reglas": {
   "movimientos_por_bloque": 5,
   "horas_maximas": 24,
@@ -16,11 +16,20 @@
   "motivo": "latido"
  },
  "movimientos_sellados": 5,
- "saldo_sat": 48562,
+ "saldo_sat": 11659,
  "credito_comisiones_sat": 0,
  "declarados": [
   "1582e0e2c7589bd3f16e005162a0e9ade360f5c23b8972c260cb55b016593609"
  ],
- "abierto": [],
+ "abierto": [
+  {
+   "hora": "2026-12-24T14:37:12.253Z",
+   "tipo": "gasto",
+   "sats": -36903,
+   "comision_msat": 283000,
+   "hash_pago": null,
+   "tx": "16e1529eda730c67642de4911f0c056f7edc161df04e9006b211e4510782c426"
+  }
+ ],
  "alertas": []
 }

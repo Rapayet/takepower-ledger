@@ -1,35 +1,26 @@
 {
  "formato": "takepower-ledger/1",
  "nodo": "032d1f66f3d7b4fa1421d61b1b8f7f9bccb3d4786c972690ab29809113371525db",
- "actualizado_en": "2026-12-25T13:07:09.909Z",
+ "actualizado_en": "2026-12-25T19:07:08.890Z",
  "reglas": {
   "movimientos_por_bloque": 5,
   "horas_maximas": 24,
   "latido_dias": 7,
   "gracia_minutos": 15
  },
- "bloques": 7,
+ "bloques": 8,
  "ultimo_bloque": {
-  "bloque": 7,
-  "sha256": "56b81bcacc0548fb5c489ddf6e1b373fce3c76307556da5b266f18978df53cb4",
-  "cerrado_en": "2026-12-18T23:07:04.090Z",
-  "motivo": "latido"
+  "bloque": 8,
+  "sha256": "726e7909b976d60a1c7c534a6dee2ce20228e43eb462d2c16c2b315cf3a7e72e",
+  "cerrado_en": "2026-12-25T15:07:09.900Z",
+  "motivo": "24_horas"
  },
- "movimientos_sellados": 5,
+ "movimientos_sellados": 6,
  "saldo_sat": 11659,
  "credito_comisiones_sat": 0,
  "declarados": [
   "1582e0e2c7589bd3f16e005162a0e9ade360f5c23b8972c260cb55b016593609"
  ],
- "abierto": [
-  {
-   "hora": "2026-12-24T14:37:12.253Z",
-   "tipo": "gasto",
-   "sats": -36903,
-   "comision_msat": 283000,
-   "hash_pago": null,
-   "tx": "16e1529eda730c67642de4911f0c056f7edc161df04e9006b211e4510782c426"
-  }
- ],
+ "abierto": [],
  "alertas": []
 }

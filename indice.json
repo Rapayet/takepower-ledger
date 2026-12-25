@@ -56,6 +56,14 @@
    "cerrado_en": "2026-12-18T23:07:04.090Z",
    "motivo": "latido",
    "movimientos": 0
+  },
+  {
+   "bloque": 8,
+   "archivo": "bloques/000008.json",
+   "sha256": "726e7909b976d60a1c7c534a6dee2ce20228e43eb462d2c16c2b315cf3a7e72e",
+   "cerrado_en": "2026-12-25T15:07:09.900Z",
+   "motivo": "24_horas",
+   "movimientos": 1
   }
  ]
 }
